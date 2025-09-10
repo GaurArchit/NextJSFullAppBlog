@@ -33,6 +33,9 @@ function PostDetailPage(props){
 // }
 export async function getServerSideProps(context) {
    const { getPostData } = await import('../../libs/posts-utils.js'); // 👈 dynamic import, server-only
+   // console.log(context)
+   const headers = context.req.headers;
+   console.log(headers['sec-fetch-site'])
    const { slug } = context.params;
    const postData = getPostData(slug);
 
